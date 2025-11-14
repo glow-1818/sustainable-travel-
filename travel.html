@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMexico | Sustainable Travel for Young Adventurers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        :root {
+            --primary: #FF6B6B;
+            --primary-light: #FF8E8E;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --light: #F7FFF7;
+            --dark: #292F36;
+            --gray: #6C757D;
+            --transition: all 0.3s ease;
+            --shadow: 0 8px 25px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --fun-font: 'Comic Neue', cursive;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5FE3DA;
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.5);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.4);
+        }
+        
+        .btn-accent:hover {
+            background-color: #FFDF8C;
+            box-shadow: 0 10px 25px rgba(255, 209, 102, 0.5);
+        }
+        
+        /* Header styles */
+        header {
+            background-color: rgba(247, 255, 247, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1587335139214-3b40c5dc4a5a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 10rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.3), rgba(78, 205, 196, 0.3));
+            z-index: 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        /* Fun Facts Section */
+        .fun-facts {
+            background-color: white;
+        }
+        
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .fact-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 8px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .fact-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .fact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .fact-text {
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        /* Research Insights Section */
+        .research-insights {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .insights-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .insight-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .insight-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .insight-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .insight-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .insight-content {
+            padding: 2rem;
+        }
+        
+        .insight-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .insight-content p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Impact Section */
+        .impact {
+            background-color: white;
+        }
+        
+        .impact-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+        
+        .impact-content {
+            flex: 1;
+        }
+        
+        .impact-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .impact-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .impact-visual {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .impact-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: var(--transition);
+            border-left: 6px solid var(--secondary);
+        }
+        
+        .impact-item:hover {
+            transform: translateX(15px);
+            background: white;
+        }
+        
+        .impact-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+        
+        .impact-text h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+        
+        /* Sustainable Practices Section */
+        .sustainable-practices {
+            background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+        }
+        
+        .practices-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .practice-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-15px) rotate(-1deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .practice-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .practice-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .practice-card:hover .practice-img img {
+            transform: scale(1.2);
+        }
+        
+        .practice-content {
+            padding: 2rem;
+        }
+        
+        .practice-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .practice-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Quiz Section */
+        .quiz {
+            background-color: white;
+            text-align: center;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 4px dashed var(--accent);
+        }
+        
+        .quiz-question {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-option {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.05);
+            background: var(--accent);
+        }
+        
+        .quiz-result {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+        }
+        
+        /* Directory Section */
+        .directory {
+            background-color: white;
+            display: none;
+        }
+        
+        .directory.active {
+            display: block;
+        }
+        
+        .directory-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .directory-tab {
+            padding: 1rem 2rem;
+            background: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+        
+        .directory-tab.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .directory-tab:hover:not(.active) {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .directory-content {
+            display: none;
+        }
+        
+        .directory-content.active {
+            display: block;
+        }
+        
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .directory-item {
+            background: var(--light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .directory-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .directory-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .directory-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .directory-item:hover .directory-img img {
+            transform: scale(1.1);
+        }
+        
+        .directory-info {
+            padding: 1.5rem;
+        }
+        
+        .directory-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .directory-info p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        .directory-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Pledge Section */
+        .pledge {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+            display: none;
+        }
+        
+        .pledge.active {
+            display: block;
+        }
+        
+        .pledge-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+        }
+        
+        .pledge-form {
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+        
+        .pledge-commitments {
+            text-align: left;
+            margin: 2rem 0;
+        }
+        
+        .pledge-commitments h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .commitment-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .commitment-item input {
+            margin-top: 0.3rem;
+        }
+        
+        /* Call to Action */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 7rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556909114-4d0d853e5e25?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            padding-left: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-8px) rotate(10deg);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .impact-container {
+                flex-direction: column;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .directory-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .quiz-container, .pledge-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .fact-card, .insight-card, .practice-card {
+                margin: 0 auto;
+                max-width: 300px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-leaf bounce"></i>
+                <span>EcoMexico</span>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#facts">Fun Facts</a></li>
+                    <li><a href="#research">The Real Impact</a></li>
+                    <li><a href="#practices">Travel Better</a></li>
+                    <li><a href="#directory">Find Local Spots</a></li>
+                    <li><a href="#quiz">Test Your Knowledge</a></li>
+                    <li><a href="#pledge">Take the Pledge</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Mexico Travel That Doesn't Suck (For Locals!)</h1>
+            <p>Get those epic travel pics AND make sure your money actually helps the communities you visit</p>
+            <div class="hero-buttons">
+                <a href="#research" class="btn">Learn the Real Impact</a>
+                <a href="#directory" class="btn btn-secondary">Find Local Spots</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section class="fun-facts" id="facts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mexico Travel Facts That'll Blow Your Mind</h2>
+                <p>Some wild stats about tourism in Mexico</p>
+            </div>
+            <div class="facts-container">
+                <div class="fact-card floating">
+                    <div class="fact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="fact-number">84%</div>
+                    <div class="fact-text">Of tourists are from the US - we're basically neighbors!</div>
+                </div>
+                <div class="fact-card floating" style="animation-delay: 0.5s;">
+                    <div class="fact-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="fact-number">3x</div>
+                    <div class="fact-text">More money stays local when you shop at small businesses</div>
+                </div>
+                <div class="fact-card floating" style="animation-delay: 1s;">
+                    <div class="fact-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div class="fact-number">17.5M</div>
+                    <div class="fact-text">Hours spent daily on transport in Mexico City alone 😱</div>
+                </div>
+                <div class="fact-card floating" style="animation-delay: 1.5s;">
+                    <div class="fact-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="fact-number">20.6%</div>
+                    <div class="fact-text">Of households are female-led (even higher in tourist areas)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Insights Section -->
+    <section class="research-insights" id="research">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Real Tea on Mexican Tourism</h2>
+                <p>What research says about how tourism actually affects Mexico</p>
+            </div>
+            <div class="insights-container">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Economic Benefits (and BS)</h3>
+                    </div>
+                    <div class="insight-content">
+                        <p>Tourism brings in lots of cash, but not all communities get their fair share.</p>
+                        <p>When you spend at local spots instead of chains, up to 3x more money actually stays in the community. That's like getting a bonus taco with every purchase! 🌮</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Jobs & Opportunities</h3>
+                    </div>
+                    <div class="insight-content">
+                        <p>Tourism creates jobs, but many are low-wage with sketchy job security.</p>
+                        <p>In places like Cancún, construction jobs attract guys, while hotels and restaurants hire more women. Choose businesses that treat their workers right!</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Low-Key Problematic Stuff</h3>
+                    </div>
+                    <div class="insight-content">
+                        <p>Some resorts have what researchers call "de facto apartheid" between tourists and workers. Not cool.</p>
+                        <p>Local communities sometimes get pushed out to make room for resorts. Sustainable tourism helps fix this mess.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Be the Change, Get the Pics</h2>
+                <p>How to flex your travel choices for good</p>
+            </div>
+            <div class="impact-container">
+                <div class="impact-content">
+                    <h3>Your Travel Choices Actually Matter</h3>
+                    <p>As a young traveler, you have serious power to shape the future of tourism in Mexico. Your choices can support local communities instead of exploiting them.</p>
+                    <p>Research shows that when tourists consciously support local businesses, they create a ripple effect that benefits the entire community. It's like being a tourism superhero! 🦸‍♀️</p>
+                    <p>By choosing sustainable options, you're not just getting those fire Instagram photos, you're helping create a better future for the places you visit.</p>
+                    <a href="#directory" class="btn">Find Local Spots</a>
+                </div>
+                <div class="impact-visual">
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="impact-text">
+                            <h4>Support Local Businesses</h4>
+                            <p>Skip the chains and hit up family-owned spots</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="impact-text">
+                            <h4>Use Public Transport</h4>
+                            <p>Save money and reduce your carbon footprint</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="impact-text">
+                            <h4>Reduce Your Footprint</h4>
+                            <p>Less plastic = more happy turtles 🐢</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="impact-text">
+                            <h4>Respect Local Cultures</h4>
+                            <p>Learn about traditions instead of treating them as photo ops</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainable Practices Section -->
+    <section class="sustainable-practices" id="practices">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sustainable Travel Hacks</h2>
+                <p>How to have an amazing trip without being part of the problem</p>
+            </div>
+            <div class="practices-container">
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Local Market">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Eat & Shop Local</h3>
+                        <p>Skip the basic international chains and explore local markets, street food, and family-owned restaurants. Your money goes directly to local families instead of corporate shareholders.</p>
+                        <a href="#directory" class="btn btn-accent" data-tab="restaurants">Find Local Spots</a>
+                    </div>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Public Transport">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Use Public Transport</h3>
+                        <p>Mexico has amazing bus systems and in cities like Mexico City, the Metro is efficient and affordable. Reduce your carbon footprint while saving money for more tacos! 🌮</p>
+                        <a href="#directory" class="btn btn-accent" data-tab="transport">Transport Guide</a>
+                    </div>
+                </div>
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Eco Accommodation">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Choose Eco Stays</h3>
+                        <p>Look for accommodations with sustainability certifications. Many eco-lodges and hostels offer unique experiences while minimizing environmental impact.</p>
+                        <a href="#directory" class="btn btn-accent" data-tab="accommodations">Find Eco Stays</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Directory Section -->
+    <section class="directory" id="directory">
+        <div class="container">
+            <div class="section-title">
+                <h2>Your Sustainable Travel Directory</h2>
+                <p>Find local spots, eco-friendly transport, and sustainable stays</p>
+            </div>
+            
+            <div class="directory-tabs">
+                <div class="directory-tab active" data-tab="restaurants">Local Eats & Shops</div>
+                <div class="directory-tab" data-tab="transport">Transport Guide</div>
+                <div class="directory-tab" data-tab="accommodations">Eco Stays</div>
+            </div>
+            
+            <div class="directory-content active" id="restaurants-content">
+                <div class="directory-grid">
+                    <div class="directory-item">
+                        <div class="directory-img">
+                           <img src = "https://img.atlasobscura.com/3_2fUq8SANDuCBUQTMsF5XL3SrVirkC1Q2X7hyZ99AE/rt:fit/w:1200/q:80/sm:1/scp:1/ar:1/aHR0cHM6Ly9hdGxh/cy1kZXYuczMuYW1h/em9uYXdzLmNvbS91/cGxvYWRzL3BsYWNl/X2ltYWdlcy85MjM5/NGMzNjRjMTRhYzU0/ODVfSU1HXzAyMTgu/SlBH.jpg" >
+                        </div>
+                        <div class="directory-info">
+                            <h3>Taqueria Los Cocuyos</h3>
+                            <p>Family-owned taco spot with secret family recipes passed down for generations. Try the al pastor!</p>
+                            <div class="directory-meta">
+                                <span>📍 Mexico City</span>
+                                <span>💰 $</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                          <img src = "https://www.dotsonamap.net/wp-content/uploads/2020/11/ZEO2316-19-min-1024x683.jpg">  
+                        </div>
+                        <div class="directory-info">
+                            <h3>Sunday Tlacolula Market</h3>
+                            <p>Organic market featuring local farmers and artisans. Fresh produce, handmade crafts, and zero plastic!</p>
+                            <div class="directory-meta">
+                                <span>📍 Oaxaca</span>
+                                <span>💰 $$</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSyIUunpGExMfaUX-Zgd1zPxTxuEfwzvd727zrvUZeOk1pUl4-QolfyTlx1MZbOZVCT4NJqolM7Q6VyYEk2MGmZ-3_oNpi_9GwrhFNgsshbKit8qjGXK8fk1CWCvIXc1V-ZSBA-PeTw8E9J5=s1360-w1360-h1020-rw" alt="Coffee">
+                        </div>
+                        <div class="directory-info">
+                            <h3>El Terrible Juan</h3>
+                            <p>Fair-trade coffee shop that supports local coffee farmers.</p>
+                            <div class="directory-meta">
+                                <span>📍 Guadalajara</span>
+                                <span>💰 $</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-content" id="transport-content">
+                <div class="directory-grid">
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://mexicocity.cdmx.gob.mx/wp-content/uploads/2025/10/mapa_del_metro_small.png" alt="Metro">
+                        </div>
+                        <div class="directory-info">
+                            <h3>Mexico City Metro</h3>
+                            <p>Super efficient and affordable! Only 5 pesos per ride. Pro tip: Avoid rush hours (7-9am & 5-7pm).</p>
+                            <div class="directory-meta">
+                                <span>📍 Mexico City</span>
+                                <span>💰 $</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://ecobici.cdmx.gob.mx/wp-content/uploads/2023/08/Ecobici_blog_930X549_A-Portada.jpg" alt="Bike">
+                        </div>
+                        <div class="directory-info">
+                            <h3>EcoBici</h3>
+                            <p>Bike sharing system with stations all over the city. First 45 minutes free with daily pass!</p>
+                            <div class="directory-meta">
+                                <span>📍 Multiple Cities</span>
+                                <span>💰 $</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bus">
+                        </div>
+                        <div class="directory-info">
+                            <h3>ADO Buses</h3>
+                            <p>Comfortable long-distance buses between cities. Way more sustainable than flying!</p>
+                            <div class="directory-meta">
+                                <span>📍 Nationwide</span>
+                                <span>💰 $$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="directory-content" id="accommodations-content">
+                <div class="directory-grid">
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://media-cdn.tripadvisor.com/media/photo-s/02/e2/5d/f9/hotel-el-rey-del-caribe.jpg" alt="Eco Lodge">
+                        </div>
+                        <div class="directory-info">
+                            <h3>Eco-Hotel El Ray del Caribe</h3>
+                            <p>Tropical refuge in Cancun, where warmth and sustainability come together.</p>
+                            <div class="directory-meta">
+                                <span>📍 Cancun</span>
+                                <span>💰 $$</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Hostel">
+                        </div>
+                        <div class="directory-info">
+                            <h3>Santuario Yelapa</h3>
+                            <p>Nestled within a charming fishing village just an hour from Puerto Vallarta, we stand as an eco-hotel in Mexico, respecting the environment and collaborating with the local communities.</p>
+                            <div class="directory-meta">
+                                <span>📍 Puerto Vallarta</span>
+                                <span>💰 $$$$</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="directory-item">
+                        <div class="directory-img">
+                            <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Beach Hotel">
+                        </div>
+                        <div class="directory-info">
+                            <h3>Sofia Hostel Cabo</h3>
+                            <p>Traditional backpackers hostel offering comfortable and cheap accommodation in the heart of Cabo San Lucas.</p>
+                            <div class="directory-meta">
+                                <span>📍 Cabo San Lucas</span>
+                                <span>💰 $</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz" id="quiz">
+        <div class="container">
+            <div class="section-title">
+                <h2>Test Your Travel Knowledge</h2>
+                <p>How much do you really know about sustainable travel in Mexico?</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question" id="question">What percentage of money spent at local businesses typically stays in the local economy compared to international chains?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="true">Up to 3 times more</div>
+                    <div class="quiz-option" data-correct="false">About the same amount</div>
+                    <div class="quiz-option" data-correct="false">Less money stays locally</div>
+                    <div class="quiz-option" data-correct="false">All money stays locally regardless</div>
+                </div>
+                <div class="quiz-result" id="result">
+                    <h3 id="result-title">Correct! 🎉</h3>
+                    <p id="result-text">When you spend money at locally-owned businesses, up to 3 times more money stays in the local economy compared to international chains! That's more tacos for everyone!</p>
+                </div>
+                <button class="btn" id="next-btn">Next Question</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pledge Section -->
+    <section class="pledge" id="pledge">
+        <div class="container pledge-container">
+            <div class="section-title">
+                <h2>Take the Sustainable Travel Pledge</h2>
+                <p>Join thousands of travelers committed to making a positive impact</p>
+            </div>
+            
+            <div class="pledge-commitments">
+                <h3>I pledge to:</h3>
+                <div class="commitment-item">
+                    <input type="checkbox" id="commitment1" checked>
+                    <label for="commitment1">Support local businesses over international chains</label>
+                </div>
+                <div class="commitment-item">
+                    <input type="checkbox" id="commitment2" checked>
+                    <label for="commitment2">Use public transportation when possible</label>
+                </div>
+                <div class="commitment-item">
+                    <input type="checkbox" id="commitment3" checked>
+                    <label for="commitment3">Reduce my plastic waste during my travels</label>
+                </div>
+                <div class="commitment-item">
+                    <input type="checkbox" id="commitment4" checked>
+                    <label for="commitment4">Respect local cultures and traditions</label>
+                </div>
+                <div class="commitment-item">
+                    <input type="checkbox" id="commitment5" checked>
+                    <label for="commitment5">Choose eco-friendly accommodations</label>
+                </div>
+            </div>
+            
+            <div class="pledge-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Why is sustainable travel important to you? (Optional)</label>
+                    <textarea id="message" rows="3" placeholder="Share your thoughts..."></textarea>
+                </div>
+                <button class="btn btn-accent" id="pledge-btn">I Pledge to Travel Sustainably!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta" id="action">
+        <div class="container cta-content">
+            <h2>Ready to Travel Better?</h2>
+            <p>Join the movement of young travelers making a positive impact in Mexico</p>
+            <div class="hero-buttons">
+                <a href="#directory" class="btn btn-secondary">Explore Local Spots</a>
+                <a href="#pledge" class="btn">Take the Pledge</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EcoMexico</h3>
+                    <p>Helping young travelers explore Mexico responsibly while making a positive impact on local communities and environments.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-spotify"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#facts">Fun Facts</a></li>
+                        <li><a href="#research">The Real Impact</a></li>
+                        <li><a href="#practices">Travel Better</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#directory">Local Business Directory</a></li>
+                        <li><a href="#directory" data-tab="transport">Transport Guide</a></li>
+                        <li><a href="#directory" data-tab="accommodations">Eco Stays</a></li>
+                        <li><a href="#pledge">Take the Pledge</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="mailto:hello@ecomexico.com">hello@ecomexico.com</a></li>
+                        <li><a href="#pledge">Share Your Story</a></li>
+                        <li><a href="#">Collaborate With Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EcoMexico. All rights reserved. | Based on research from "Economic and Social Impacts of Tourism in Mexico" and "Implementing Sustainable Urban Travel Policies in Mexico"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('show');
+        });
+
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const resultDiv = document.getElementById('result');
+        const resultTitle = document.getElementById('result-title');
+        const resultText = document.getElementById('result-text');
+        const nextBtn = document.getElementById('next-btn');
+        const questionEl = document.getElementById('question');
+
+        const questions = [
+            {
+                question: "What percentage of money spent at local businesses typically stays in the local economy compared to international chains?",
+                options: [
+                    "Up to 3 times more",
+                    "About the same amount",
+                    "Less money stays locally",
+                    "All money stays locally regardless"
+                ],
+                correct: 0,
+                explanation: "When you spend money at locally-owned businesses, up to 3 times more money stays in the local economy compared to international chains! That's more tacos for everyone!"
+            },
+            {
+                question: "Which of these is NOT a benefit of using public transportation in Mexican cities?",
+                options: [
+                    "Reduces your carbon footprint",
+                    "Saves you money",
+                    "Is always faster than other options",
+                    "Supports local infrastructure"
+                ],
+                correct: 2,
+                explanation: "While public transport is often efficient, it's not always faster than other options, especially during peak hours. But it does reduce your carbon footprint, save money, and support local infrastructure!"
+            },
+            {
+                question: "What percentage of tourists to Mexico come from the United States?",
+                options: [
+                    "About 50%",
+                    "About 65%",
+                    "About 75%",
+                    "About 84%"
+                ],
+                correct: 3,
+                explanation: "Approximately 84% of tourists to Mexico are from the United States, making it the largest source of visitors to the country!"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            questionEl.textContent = q.question;
+            
+            quizOptions.forEach((option, index) => {
+                option.textContent = q.options[index];
+                option.dataset.correct = index === q.correct;
+            });
+            
+            resultDiv.style.display = 'none';
+            nextBtn.style.display = 'none';
+        }
+
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const isCorrect = this.dataset.correct === 'true';
+                
+                if (isCorrect) {
+                    resultTitle.textContent = "Correct! 🎉";
+                    resultTitle.style.color = "#4ECDC4";
+                } else {
+                    resultTitle.textContent = "Not quite! 😬";
+                    resultTitle.style.color = "#FF6B6B";
+                }
+                
+                resultText.textContent = questions[currentQuestion].explanation;
+                resultDiv.style.display = 'block';
+                nextBtn.style.display = 'inline-block';
+            });
+        });
+
+        nextBtn.addEventListener('click', function() {
+            currentQuestion = (currentQuestion + 1) % questions.length;
+            loadQuestion();
+        });
+
+        // Directory functionality
+        const directoryTabs = document.querySelectorAll('.directory-tab');
+        const directoryContents = document.querySelectorAll('.directory-content');
+        
+        directoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Update active tab
+                directoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding content
+                directoryContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-content`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Show directory when clicking on buttons with data-tab attribute
+        document.querySelectorAll('[data-tab]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tabId = this.getAttribute('data-tab');
+                
+                // Show directory section
+                document.getElementById('directory').classList.add('active');
+                
+                // Scroll to directory
+                document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+                
+                // Activate the corresponding tab
+                directoryTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.getAttribute('data-tab') === tabId) {
+                        tab.classList.add('active');
+                    }
+                });
+                
+                // Show corresponding content
+                directoryContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-content`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Pledge functionality
+        const pledgeBtn = document.getElementById('pledge-btn');
+        
+        pledgeBtn.addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (!name || !email) {
+                alert('Please enter your name and email to take the pledge!');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            alert(`Thanks for taking the pledge, ${name}! We've sent a confirmation to ${email}. Let's make travel better together! 🌎`);
+            
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        });
+
+        // Show pledge section when clicking on pledge links
+        document.querySelectorAll('a[href="#pledge"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('pledge').classList.add('active');
+                document.getElementById('pledge').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Load first question
+        loadQuestion();
+    </script>
+</body>
+</html>
